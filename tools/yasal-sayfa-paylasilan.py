@@ -45,8 +45,8 @@ EFFECTIVE = {
         "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 27 Ekim 2026."),
     },
     "doomscroll": {
-        "en": ("Effective 2026-10-26.", "Effective 22 December 2026."),
-        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 22 Aralık 2026."),
+        "en": ("Effective 2026-10-26.", "Effective 23 December 2026."),
+        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 23 Aralık 2026."),
     },
 }
 # Which kind of ads the app requests, per app (Addendum 137 item 2, 2026-10-27). The shared source copy lists six apps as "non-personalised only";
@@ -102,7 +102,7 @@ WITHDRAW = {
 FIXES = {"doomscroll": {
     "en": [
         ('Last updated 2026-10-26.',
-         'Last updated 2026-12-22.', 1),
+         'Last updated 2026-12-23.', 1),
         ('live in a local SQLite database on your phone.',
          "live in the app's local storage on your phone.", 1),
         ('When the app crashes, Sentry receives the crash report.',
@@ -140,7 +140,7 @@ FIXES = {"doomscroll": {
     ],
     "tr": [
         ('Son güncelleme 2026-10-26.',
-         'Son güncelleme 2026-12-22.', 1),
+         'Son güncelleme 2026-12-23.', 1),
         ('telefonunuzda yerel bir SQLite veritabanında yaşar.',
          'telefonunuzdaki yerel uygulama depolamasında yaşar.', 1),
         ('Uygulama çöktüğünde Sentry, çökme raporunu alır.',
