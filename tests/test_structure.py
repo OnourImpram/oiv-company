@@ -167,7 +167,7 @@ class Release(unittest.TestCase):
   # 2026-12-22: Stroop Sprint is also sold on the App Store, so its first sentence names no single store.
   neutral={'legal':'Your app store processes the purchase itself under your store account.','tr/yasal':'Satın alma işleminin kendisini uygulama mağazanız, mağaza hesabınız kapsamında işler.'}
   for d,(play,samsung) in want.items():
-   for slug,first in [('catpulse',play),('stroopsprint',neutral[d])]:
+   for slug,first in [('catpulse',neutral[d]),('stroopsprint',neutral[d])]:
     t=self.policy(d,slug);self.assertIn(first,t,f'{d}/{slug}');self.assertIn(samsung,t,f'{d}/{slug}')
  def test_purchase_sentences_name_no_single_store(self):
   # 2026-12-22: the store the app was installed from handles the purchase. CarnivorousLog EN keeps its sentence: it is scoped to the Google Play build.
@@ -193,4 +193,11 @@ class Release(unittest.TestCase):
    for slug in ['catpulse','stroopsprint']:self.assertIn(s,self.policy(d,slug),f'{d}/{slug}')
  def test_search_is_offline(self):
   text=(ROOT/'assets/js/site.js').read_text(encoding='utf-8');self.assertNotIn('fetch(',text);self.assertNotIn('localStorage',text);self.assertNotIn('sessionStorage',text)
+ def test_purchase_sentences_on_nine_store_bound_pages(self):
+  # 2026-12-23: these apps also ship outside Google Play, so no purchase sentence may name it as the only store.
+  named=r"(Google Play processes|Google Play, Google hesabınız|restored through Google Play\.|Google Play üzerinden (satın alınabilmesi|yapıldığında)|Purchase records stay with Google Play|Satın alma kayıtları Google Play|Google Play transaction receipt|Google Play işlem makbuz|Google Play purchase records|Google Play satın alma kayıtlarını|Payment itself happens in Google Play|Ödemenin kendisi Google Play)"
+  for d in ['legal','tr/yasal']:
+   for slug in ['backlogbloom','catpulse','kiyi','managergym','pathwayslab','platekind','recalldock','tinybroadcast','clocktopus']:
+    self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
+  self.assertIn('Google Play sürümünde Premium',self.policy('tr/yasal','catpulse'))
 if __name__=='__main__':unittest.main(verbosity=2)
