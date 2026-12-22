@@ -63,10 +63,10 @@ EFFECTIVE = {
 BUILD_CONSENT = {
     "en": ("If you are in the European Economic Area, the United Kingdom or Switzerland, the app first shows Google’s consent form (User Messaging Platform) and requests ads only when Google’s consent status allows it. "
            "If you do not agree to personalised ads, Google can still show non personalised ads, which use the same technical data for delivery, frequency limits, reporting and fraud prevention but are not based on your past activity. "
-           "Outside these regions ads may be personalised. To change or withdraw your consent, email us; you can reset or delete your advertising ID in Android settings."),
+           "Outside these regions ads may be personalised. You can reset or delete your advertising ID in Android settings."),
     "tr": ("Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre’deyseniz uygulama önce Google’ın User Messaging Platform onay formunu gösterir ve reklamı yalnızca Google’ın onay durumu izin verdiğinde ister. "
            "Kişiselleştirilmiş reklamları kabul etmezseniz Google yine kişiselleştirilmemiş reklamlar gösterebilir; bunlar aynı teknik verileri gösterim, sıklık sınırı, raporlama ve sahtecilik önleme için kullanır ama geçmiş etkinliğinize dayanmaz. "
-           "Bu bölgelerin dışında reklamlar kişiselleştirilebilir. Onayınızı değiştirmek veya geri çekmek için bize e-posta gönderin; reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz."),
+           "Bu bölgelerin dışında reklamlar kişiselleştirilebilir. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz."),
 }
 # DogPulse names both ad formats it shows (Addendum 181 item 2, 2026-11-01). Measured at marmara/main 7985b55: <AdBanner /> on the Home, Timeline and Learn
 # screens and on article pages (app/(tabs)/index.tsx, timeline.tsx, learn.tsx, app/library/[id].tsx); one rewarded ad, started only by the button on the Care insights
@@ -92,8 +92,8 @@ ADS_BULLET = {
     },
 }
 WITHDRAW = {
-    "dogpulse": {"en": "To change or withdraw your consent for personalised ads, email us at **{EMAIL}**.",
-                 "tr": "Kişiselleştirilmiş reklamlar için onayınızı değiştirmek veya geri çekmek için **{EMAIL}** adresine e-posta gönderin."},
+    "dogpulse": {"en": "You can review or change your choice later from the privacy options in the app.",
+                 "tr": "Seçiminizi daha sonra uygulamadaki gizlilik seçeneklerinden gözden geçirebilir veya değiştirebilirsiniz."},
     "doomscroll": {"en": "In DoomScroll, personalised ads are requested only when Google’s consent status allows it.",
                    "tr": "DoomScroll’da kişiselleştirilmiş reklamlar yalnızca Google’ın onay durumu izin verdiğinde istenir."},
 }
