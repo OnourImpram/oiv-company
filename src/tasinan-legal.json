@@ -17,7 +17,7 @@
      },
      {
       "h": "Advertising",
-      "html": "<p>The free version shows one banner in one place: the Report tab. There is no advertising on the Today screen, in the focus timer, in the task wizard, in the calendar, in insights, in settings or on the subscription screen.</p><p>Ads are served by Google AdMob, which may use your device advertising identifier to choose them. On iOS the system asks your permission first, and declining is a complete answer: the app works the same either way. Subscribing removes all advertising.</p>"
+      "html": "<p>The free version shows banner ads.</p><p>Ads are served by Google AdMob, which may use your device advertising identifier to choose them. On iOS the system asks your permission first, and declining is a complete answer: the app works the same either way. Subscribing removes all advertising.</p>"
      },
      {
       "h": "Reminders",
@@ -81,7 +81,7 @@
      },
      {
       "h": "Reklam",
-      "html": "<p>Ücretsiz sürüm tek bir yerde tek bir banner gösterir: Rapor sekmesi. Bugün ekranında, odak zamanlayıcısında, görev sihirbazında, takvimde, içgörülerde, ayarlarda ya da abonelik ekranında reklam yoktur.</p><p>Reklamlar, seçim için cihazının reklam tanımlayıcısını kullanabilen Google AdMob tarafından sunulur. iOS'ta sistem önce iznini sorar ve reddetmek tam bir yanıttır: uygulama her iki durumda da aynı çalışır. Abone olmak bütün reklamları kaldırır.</p>"
+      "html": "<p>Ücretsiz sürüm banner reklamlar gösterir.</p><p>Reklamlar, seçim için cihazının reklam tanımlayıcısını kullanabilen Google AdMob tarafından sunulur. iOS'ta sistem önce iznini sorar ve reddetmek tam bir yanıttır: uygulama her iki durumda da aynı çalışır. Abone olmak bütün reklamları kaldırır.</p>"
      },
      {
       "h": "Hatırlatmalar",
