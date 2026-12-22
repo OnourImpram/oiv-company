@@ -213,4 +213,10 @@ class Release(unittest.TestCase):
     self.assertNotRegex(t,r'Google Play package|Google Play paket kimliği|Google Play and RevenueCat|Google Play ve RevenueCat|turn [^.]*off[^.]*Android settings|in Settings or in Android settings|Android ayarlarından[^.;]*kapatabilirsiniz|(?<!On Android, )[Yy]ou can reset or delete (your advertising ID|it) in Android settings|Android ayarlarından sıfırlayabilir veya silebilirsiniz\.',f'{d}/{slug}')
     self.assertRegex(t,r'iOS Settings|iOS Ayarlar',f'{d}/{slug}')
    self.assertNotRegex(self.policy(d,'kiyi'),r'Android vitals',d)
+ def test_no_page_ties_purchases_to_one_store(self):
+  # 2026-12-23: purchases are made in whichever store the app came from; a billing permission line is scoped to the Google Play build.
+  named=r"(billed through Google Play|restored through Google Play\.|Google Play üzerinden (satın alınabilmesi|faturalandırılan)|(?<!In the Google Play build, )Google Play processes|Google Play satın alma işleminin|Purchase records stay with Google Play|Satın alma kayıtları Google Play|cancel at any time in Google Play|Google Play'den istediğiniz|Google Play's refund|Google Play'in iade|works with Google to confirm|doğrulamak için Google ile|held by RevenueCat, Google Play|RevenueCat, Google Play, Sentry|\(BILLING\): (Premium|KIYI)|buy or restore (Premium|KIYI Night Pack \(PRO\))\.)"
+  for d in ['legal','tr/yasal']:
+   for slug in ['adhdflow','aqualog','carnivorouslog','catstack','clocktopus','dogpulse','kiyi','stroopsprint','jarwise','mossloop','orbitpal','pebblepath','sproutsprint','backlogbloom','catpulse','managergym','pathwayslab','platekind','recalldock','tinybroadcast','doomscroll']:
+    self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -32,6 +32,11 @@ DEL_TEXT = {
 # permanently delete all data"); the Export/Import rows are gone (settings.tsx comment HUKUM M2). So no export/restore claim. The first sentence
 # in each language is NEW (reader list); the second is verbatim from the sibling pages (tinybroadcast, managergym).
 DEL_OVERRIDE = {
+    # DogPulse also has store records outside Google Play (2026-12-23).
+    "dogpulse": {
+        "en": "You can export, restore or permanently delete your local records from Settings. Deleting local records does not remove records held by RevenueCat, your app store, Sentry or Google AdMob; to ask about those records, email us.",
+        "tr": "Yerel kayıtlarınızı Ayarlar'dan dışa aktarabilir, geri yükleyebilir veya kalıcı olarak silebilirsiniz. Yerel kayıtları silmek RevenueCat'te, uygulama mağazanızda, Sentry'de veya Google AdMob'da tutulan kayıtları silmez; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
+    },
     "doomscroll": {
         "en": "You can permanently delete your local records and settings from Settings. Purchase records stay with your app store and RevenueCat; to ask about those records, email us.",
         "tr": "Yerel kayıtlarınızı ve ayarlarınızı Ayarlar'dan kalıcı olarak silebilirsiniz. Satın alma kayıtları uygulama mağazanızda ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
@@ -41,8 +46,8 @@ DEL_OVERRIDE = {
 # take effect on 27 October 2026, so their pages say so; the shared source copy keeps 2026-10-26. One exact substitution per language, asserted.
 EFFECTIVE = {
     "dogpulse": {
-        "en": ("Effective 2026-10-26.", "Effective 27 October 2026."),
-        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 27 Ekim 2026."),
+        "en": ("Effective 2026-10-26.", "Effective 23 December 2026."),
+        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 23 Aralık 2026."),
     },
     "doomscroll": {
         "en": ("Effective 2026-10-26.", "Effective 23 December 2026."),
@@ -99,7 +104,10 @@ WITHDRAW = {
 }
 # DoomScroll only (2026-12-22): sentences of the shared copy that the DoomScroll code contradicts (e0a3316: AsyncStorage, no crash SDK,
 # RevenueCat configured at start, privacy options in Settings). Exact text, each asserted once, so a changed source fails loudly.
-FIXES = {"doomscroll": {
+FIXES = {"dogpulse": {
+    "en": [('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1)],
+    "tr": [('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1)],
+}, "doomscroll": {
     "en": [
         ('Last updated 2026-10-26.',
          'Last updated 2026-12-23.', 1),

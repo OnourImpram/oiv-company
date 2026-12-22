@@ -85,8 +85,42 @@ def main_block(pid, name, what, kind="selfhelp"):
     return summary, f"""<main id="main" tabindex="-1"><section class="inner-hero dark section" data-od-id="intro"><div class="container"><div class="breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><span>Privacy and terms</span></div><h1>{e(name)} privacy policy and terms</h1><p class="inner-lead">Effective {DATE}. Google Play package: com.hezarfen.{pid}.</p></div></section><section class="section" data-od-id="policy"><div class="container prose"><h2>In short</h2><p>{e(summary)}</p><h2>Who we are</h2><p>{e(name)} is published by ONOUR IMPRAM VENTURES LTD, a company registered in the United Kingdom under company number 17429906, which is responsible for the personal data described here. Contact: <a href="mailto:onour@onourimpram.com">onour@onourimpram.com</a>.</p><h2>Data that stays on your device</h2><p>{stored}</p><h2>Service providers</h2><ul><li><strong>Google AdMob</strong> shows ads in the free version. AdMob may collect your device&#x27;s advertising ID, IP address, device and app information, and ad interaction data to serve, measure and, only with your consent, personalise ads. Consent is requested through Google&#x27;s consent form (User Messaging Platform) where the law requires it, and you can change it in Settings.</li><li><strong>RevenueCat</strong> processes an anonymous app user identifier, purchase state and purchase events so that {e(name)} Premium can be bought and restored through Google Play. Your entries and progress are never sent to RevenueCat.</li><li><strong>Google Play</strong> processes the purchase itself under your Google account.</li></ul><p>Google privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. How Google uses data from partner apps: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>. RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>.</p><h2>What we do not do</h2><ul><li>No account, no cloud sync and no analytics service of our own.</li>{never}<li>We do not sell personal data.</li></ul><h2>Permissions</h2><ul><li>Notifications, only if you turn on reminders. Reminders are scheduled on your device.</li><li>Internet and advertising ID, used by the ad and purchase services described above.</li></ul><h2>Your choices and deletion</h2><p>You can reset your data from Settings. Uninstalling the app removes its local data. You can reset or delete your advertising ID in your device settings. Purchase records stay with Google Play and RevenueCat; to ask about those records, email us.</p><h2>Your rights</h2><p>Depending on where you live, you may have rights to access, correct, delete or object to the processing of your personal data. Send requests by email. In the United Kingdom you can also complain to the Information Commissioner&#x27;s Office.</p><h2>Children</h2><p>{e(name)} is intended for adults and is not directed to children under 13.</p><h2 id="terms">Terms of use</h2><ul><li>{first_term}</li><li>{e(name)} Premium is an auto-renewing subscription billed through Google Play. The price and period are shown before you buy. You can cancel at any time in Google Play; access continues until the end of the paid period. Refunds follow Google Play&#x27;s refund policy.</li><li>The app and its content are provided as is. To the extent permitted by law, ONOUR IMPRAM VENTURES LTD is not liable for indirect or consequential loss arising from its use. Nothing in these terms limits rights you have under consumer law.</li><li>These terms are governed by the laws of England and Wales.</li></ul><h2>Changes</h2><p>We update this page before any change to the app&#x27;s data practices is released. The effective date is shown at the top of this page.</p><p class="updated">{DATE} · ONOUR IMPRAM VENTURES LTD</p></div></section></main>"""
 
 
+# 2026-12-23: these apps' pages name no single store for purchases; the other pages of this generator are unchanged.
+STORE_NEUTRAL = {'sproutsprint', 'orbitpal', 'pebblepath', 'mossloop', 'jarwise'}
+NEUTRAL = {
+    "en": [
+        ('so that {n} Premium can be bought and restored through Google Play.', 'so that {n} Premium can be bought and restored through your app store.'),
+        ('<strong>Google Play</strong> processes the purchase itself under your Google account.', 'Your app store processes the purchase itself under your store account.'),
+        ('Purchase records stay with Google Play and RevenueCat', 'Purchase records stay with your app store and RevenueCat'),
+        ('{n} Premium is an auto-renewing subscription billed through Google Play.', '{n} Premium is an auto-renewing subscription billed through your app store.'),
+        ('You can cancel at any time in Google Play;', "You can cancel at any time in your app store's subscription settings;"),
+        ("Refunds follow Google Play's refund policy.", "Refunds follow your app store's refund policy."),
+    ],
+    "tr": [
+        ('Google Play üzerinden satın alınabilmesi', 'uygulama mağazanız üzerinden satın alınabilmesi'),
+        ('<strong>Google Play</strong> satın alma işleminin kendisini Google hesabınız kapsamında işler.', 'Satın alma işleminin kendisini uygulama mağazanız, mağaza hesabınız kapsamında işler.'),
+        ('Satın alma kayıtları Google Play ve RevenueCat', 'Satın alma kayıtları uygulama mağazanızda ve RevenueCat'),
+        ('Google Play üzerinden faturalandırılan', 'uygulama mağazanız üzerinden faturalandırılan'),
+        ("Aboneliği Google Play'den istediğiniz zaman iptal edebilirsiniz", 'Aboneliği uygulama mağazanızın abonelik ayarlarından istediğiniz zaman iptal edebilirsiniz'),
+        ("İadeler Google Play'in iade politikasına tabidir.", 'İadeler uygulama mağazanızın iade politikasına tabidir.'),
+    ],
+}
+
+
+def neutral(main, pid, name, lang, old_date, new_date):
+    if pid not in STORE_NEUTRAL:
+        return main
+    for old, new in NEUTRAL[lang]:
+        old, new = (s.replace("{n}", html.escape(name)).replace("'", "&#x27;") for s in (old, new))
+        assert main.count(old) == 1, (pid, lang, old)
+        main = main.replace(old, new)
+    assert main.count(old_date) == 2, (pid, lang, old_date)
+    return main.replace(old_date, new_date)
+
+
 def page(tpl, pid, name, what, kind="selfhelp"):
     summary, main = main_block(pid, name, what, kind)
+    main = neutral(main, pid, name, "en", DATE, "23 December 2026")
     assert main.count("<h2>What we do not do</h2>") == 1, pid
     main = main.replace("<h2>What we do not do</h2>", ads_block(name, kind) + "<h2>What we do not do</h2>")
     t = re.sub(r"<main id=\"main\".*?</main>", lambda _: main, tpl, flags=re.S)
@@ -163,6 +197,7 @@ def tr_main_block(pid, name, kind="selfhelp"):
 
 def tr_page(tpl, pid, name, kind="selfhelp"):
     summary, main = tr_main_block(pid, name, kind)
+    main = neutral(main, pid, name, "tr", TR_DATE, "23 Aralık 2026")
     assert main.count("<h2>Yapmadıklarımız</h2>") == 1, pid
     main = main.replace("<h2>Yapmadıklarımız</h2>", tr_ads_block(name, kind) + "<h2>Yapmadıklarımız</h2>")
     t = re.sub(r"<main id=\"main\".*?</main>", lambda _: main, tpl, flags=re.S)

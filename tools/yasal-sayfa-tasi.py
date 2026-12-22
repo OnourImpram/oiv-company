@@ -32,17 +32,22 @@ DELETION = {
     "en": "Purchase records stay with Google Play and RevenueCat; to ask about those records, email us.",
     "tr": "Satın alma kayıtları Google Play ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
 }
+# 2026-12-23: ADHDFlow also has store records outside Google Play.
+DELETION_OVERRIDE = {"adhdflow": {
+    "en": "Purchase records stay with your app store and RevenueCat; to ask about those records, email us.",
+    "tr": "Satın alma kayıtları uygulama mağazanızda ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
+}}
 CHROME = {
     "en": ('<a href="../../index.html">Home</a><span aria-hidden="true">/</span><span>Privacy and terms</span>', "Privacy and terms"),
     "tr": ('<a href="../../../tr/index.html">Ana sayfa</a><span aria-hidden="true">/</span><span>Gizlilik ve koşullar</span>', ""),
 }
 
 
-def card_html(c, with_sentence, lang):
+def card_html(c, with_sentence, lang, slug):
     inner = c["html"]
     if with_sentence:
         assert inner.count("</p>") >= 1
-        inner = inner + f"<p>{html.escape(DELETION[lang], quote=False)}</p>"
+        inner = inner + f"<p>{html.escape(DELETION_OVERRIDE.get(slug, DELETION)[lang], quote=False)}</p>"
     return f"<h3>{c['h']}</h3>{inner}"
 
 
@@ -51,8 +56,8 @@ def main_block(slug, lang, d):
     p, t = x["privacy"], x["terms"]
     # The deletion sentence goes into the privacy "Contact" card (the last privacy card), next to the address.
     last = len(p["cards"]) - 1
-    priv = "".join(card_html(c, i == last, lang) for i, c in enumerate(p["cards"]))
-    terms = "".join(card_html(c, False, lang) for c in t["cards"])
+    priv = "".join(card_html(c, i == last, lang, slug) for i, c in enumerate(p["cards"]))
+    terms = "".join(card_html(c, False, lang, slug) for c in t["cards"])
     crumb = CHROME[lang][0]
     title = x["title"]
     return (f'<main id="main" tabindex="-1"><section class="inner-hero dark section" data-od-id="intro"><div class="container">'
