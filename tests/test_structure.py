@@ -138,6 +138,14 @@ class Release(unittest.TestCase):
    for slug,patterns in gone.items():
     t=self.policy(d,slug);self.assertIn('onour@onourimpram.com',(ROOT/d/slug/'index.html').read_text(encoding='utf-8'))
     for p in patterns:self.assertNotRegex(t,p,f'{d}/{slug}')
+  # Independent reading (same day): withdraw path on the Turkish CarnivorousLog page, no surplus detail, no Play-only wording on AquaLog.
+  self.assertIn('Seçiminizi daha sonra uygulamadaki gizlilik seçeneklerinden',self.policy('tr/yasal','carnivorouslog'))
+  surplus=r'(?i)(does not filter the breadcrumbs|süzmez|%20|sampled at 20%)';play_only=r'(Google Play transaction receipt|Google Play işlem makbuz|under your Google account|Google hesabınız|stay with Google Play|Google Play ve RevenueCat)'
+  for d in ['legal','tr/yasal']:
+   self.assertNotRegex(self.policy(d,'aqualog'),surplus,d);self.assertNotRegex(self.policy(d,'aqualog'),play_only,d)
+   self.assertNotRegex(self.policy(d,'doomscroll'),r'(?i)(read from this database|veritabanından|only on crash|yalnızca çökme|Android vitals)',d)
+  self.assertNotRegex(self.policy('tr/yasal','carnivorouslog'),surplus)
+  self.assertNotIn('no camera, photo library',self.policy('legal','carnivorouslog'))
  def test_no_policy_claims_that_every_ad_request_is_non_personalised(self):
   # 2026-11-09 class sweep: the pages must not promise non personalised ads for every request; the Play build follows Google's consent form.
   legal=self.legal_pages();self.assertEqual(len(legal),60)
