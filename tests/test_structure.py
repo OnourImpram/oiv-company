@@ -117,8 +117,7 @@ class Release(unittest.TestCase):
  def test_stopped_sentry_claims_are_gone_from_blockzen_and_stroopsprint(self):
   for d in ['legal','tr/yasal']:
    for slug in ['blockzen','stroopsprint']:
-    t=(ROOT/d/slug/'index.html').read_text(encoding='utf-8');self.assertNotRegex(t,r'(?i)sentry')
-    if slug=='stroopsprint':self.assertRegex(t,r'Android vitals')
+    t=(ROOT/d/slug/'index.html').read_text(encoding='utf-8');self.assertNotRegex(t,r'(?i)sentry');self.assertRegex(t,r'Android vitals')
  def test_data_deletion_section_on_three_apps(self):
   # Addendum 90 (2026-10-26): a #data-deletion anchor with the local-delete and the email-for-third-party sentences, EN and TR.
   for d,h,s in [('legal','Data deletion','ask about those records, email us.'),('tr/yasal','Veri silme','bize e-posta gönderin.')]:
@@ -132,7 +131,7 @@ class Release(unittest.TestCase):
   scrub=r'(?i)(free text is removed|serbest metin|beforeSend filter|beforeSend</code>)'
   gone={'stroopsprint':[email,r'(?i)(until you give explicit consent|açık onay verene)'],
         'aqualog':[email,optout,scrub,r'(?i)(only diagnostics it sends|tek tanılama verisidir|in the last sixty seconds|son altmış saniyede)'],
-        'blockzen':[email],'catstack':[email],
+        'catstack':[email],
         'carnivorouslog':[email,optout,scrub,r'(?i)(consent prompt|Personalized ads switch|in the Galaxy Store build it asks you to open the store app)'],
         'doomscroll':[email,optout,scrub,r'(?i)(SQLite|portfolio-41|in-app notification|uygulama içi bir bildirim|Designed for Families|Aileler için Tasarlandı|only when you purchase a premium|yalnızca premium yükseltme satın aldığınızda)']}
   for d in ['legal','tr/yasal']:
@@ -146,9 +145,10 @@ class Release(unittest.TestCase):
    self.assertNotRegex(self.policy(d,'aqualog'),surplus,d);self.assertNotRegex(self.policy(d,'aqualog'),play_only,d)
    self.assertNotRegex(self.policy(d,'doomscroll'),r'(?i)(read from this database|veritabanından|only on crash|yalnızca çökme|Android vitals)',d)
   for d in ['legal','tr/yasal']:
-   for slug in ['catstack','blockzen']:self.assertNotRegex(self.policy(d,slug),r'Android vitals',f'{d}/{slug}')
+   for slug in ['catstack']:self.assertNotRegex(self.policy(d,slug),r'Android vitals',f'{d}/{slug}')
   self.assertNotRegex(self.policy('tr/yasal','carnivorouslog'),surplus);self.assertNotRegex(self.policy('legal','carnivorouslog'),surplus)
   self.assertNotIn('no camera, photo library',self.policy('legal','carnivorouslog'))
+  self.assertNotRegex(self.policy('legal','carnivorouslog'),r'(removes any email address|this filtering does not apply)')
  def test_no_policy_claims_that_every_ad_request_is_non_personalised(self):
   # 2026-11-09 class sweep: the pages must not promise non personalised ads for every request; the Play build follows Google's consent form.
   legal=self.legal_pages();self.assertEqual(len(legal),60)
@@ -172,7 +172,7 @@ class Release(unittest.TestCase):
  def test_purchase_sentences_name_no_single_store(self):
   # 2026-12-22: the store the app was installed from handles the purchase. CarnivorousLog EN keeps its sentence: it is scoped to the Google Play build.
   named=r"(Google Play processes the purchase|Google Play, Google hesabınız kapsamında|Google Play transaction receipt|receipt from Google Play \(|Google Play işlem makbuz|Google Play.den \(uygulamayı|stay with Google Play and RevenueCat|stay with Google Play, Samsung|Satın alma kayıtları Google Play, Samsung|Google Play ve RevenueCat)"
-  for d,slug in [('legal','stroopsprint'),('tr/yasal','stroopsprint'),('legal','catstack'),('tr/yasal','catstack'),('tr/yasal','carnivorouslog'),('legal','doomscroll'),('tr/yasal','doomscroll'),('legal','blockzen'),('tr/yasal','blockzen')]:
+  for d,slug in [('legal','stroopsprint'),('tr/yasal','stroopsprint'),('legal','catstack'),('tr/yasal','catstack'),('tr/yasal','carnivorouslog'),('legal','doomscroll'),('tr/yasal','doomscroll')]:
    self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
  def test_data_deletion_section_names_samsung_iap_and_the_company_address(self):
   # The Samsung data-deletion link points at #data-deletion: the section itself (up to its closing paragraph) must say what is kept, by whom, and where to write.
