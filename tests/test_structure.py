@@ -131,7 +131,7 @@ class Release(unittest.TestCase):
   scrub=r'(?i)(free text is removed|serbest metin|beforeSend filter|beforeSend</code>)'
   gone={'stroopsprint':[email,r'(?i)(until you give explicit consent|açık onay verene)'],
         'aqualog':[email,optout,scrub,r'(?i)(only diagnostics it sends|tek tanılama verisidir|in the last sixty seconds|son altmış saniyede)'],
-        'blockzen':[email],'catstack':[email],
+        'catstack':[email],
         'carnivorouslog':[email,optout,scrub,r'(?i)(consent prompt|Personalized ads switch|in the Galaxy Store build it asks you to open the store app)'],
         'doomscroll':[email,optout,scrub,r'(?i)(SQLite|portfolio-41|in-app notification|uygulama içi bir bildirim|Designed for Families|Aileler için Tasarlandı|only when you purchase a premium|yalnızca premium yükseltme satın aldığınızda)']}
   for d in ['legal','tr/yasal']:
@@ -161,9 +161,16 @@ class Release(unittest.TestCase):
  def test_samsung_iap_sentence_beside_the_google_play_sentence(self):
   want={'legal':('Google Play processes the purchase itself under your Google account.','If you installed the app from Samsung Galaxy Store, Samsung In-App Purchase processes the purchase under your Samsung account; we receive the purchase status, not your payment details.'),
         'tr/yasal':('Satın alma işleminin kendisini Google Play, Google hesabınız kapsamında işler.',"Uygulamayı Samsung Galaxy Store'dan yüklediyseniz satın alma işlemini Samsung In-App Purchase, Samsung hesabınız kapsamında işler; biz satın alma durumunu alırız, ödeme bilgilerinizi almayız.")}
+  # 2026-12-22: Stroop Sprint is also sold on the App Store, so its first sentence names no single store.
+  neutral={'legal':'Your app store processes the purchase itself under your store account.','tr/yasal':'Satın alma işleminin kendisini uygulama mağazanız, mağaza hesabınız kapsamında işler.'}
   for d,(play,samsung) in want.items():
-   for slug in ['catpulse','stroopsprint']:
-    t=self.policy(d,slug);self.assertIn(play,t,f'{d}/{slug}');self.assertIn(samsung,t,f'{d}/{slug}')
+   for slug,first in [('catpulse',play),('stroopsprint',neutral[d])]:
+    t=self.policy(d,slug);self.assertIn(first,t,f'{d}/{slug}');self.assertIn(samsung,t,f'{d}/{slug}')
+ def test_purchase_sentences_name_no_single_store(self):
+  # 2026-12-22: the store the app was installed from handles the purchase. CarnivorousLog EN keeps its sentence: it is scoped to the Google Play build.
+  named=r"(Google Play processes the purchase|Google Play, Google hesabınız kapsamında|Google Play transaction receipt|receipt from Google Play \(|Google Play işlem makbuz|Google Play.den \(uygulamayı|stay with Google Play and RevenueCat|Google Play ve RevenueCat)"
+  for d,slug in [('legal','stroopsprint'),('tr/yasal','stroopsprint'),('legal','catstack'),('tr/yasal','catstack'),('tr/yasal','carnivorouslog'),('legal','doomscroll'),('tr/yasal','doomscroll')]:
+   self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
  def test_data_deletion_section_names_samsung_iap_and_the_company_address(self):
   # The Samsung data-deletion link points at #data-deletion: the section itself (up to its closing paragraph) must say what is kept, by whom, and where to write.
   for d,tail in [('legal',"own policies require"),('tr/yasal','kendi politikalarının gerektirdiği süre boyunca saklanır')]:

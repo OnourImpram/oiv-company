@@ -33,8 +33,8 @@ DEL_TEXT = {
 # in each language is NEW (reader list); the second is verbatim from the sibling pages (tinybroadcast, managergym).
 DEL_OVERRIDE = {
     "doomscroll": {
-        "en": "You can permanently delete your local records and settings from Settings. Purchase records stay with Google Play and RevenueCat; to ask about those records, email us.",
-        "tr": "Yerel kayıtlarınızı ve ayarlarınızı Ayarlar'dan kalıcı olarak silebilirsiniz. Satın alma kayıtları Google Play ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
+        "en": "You can permanently delete your local records and settings from Settings. Purchase records stay with your app store and RevenueCat; to ask about those records, email us.",
+        "tr": "Yerel kayıtlarınızı ve ayarlarınızı Ayarlar'dan kalıcı olarak silebilirsiniz. Satın alma kayıtları uygulama mağazanızda ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
     }
 }
 # Effective date of the page, per app (Addendum 134 item 3 for DogPulse, Addendum 140 item 1 for DoomScroll, 2026-10-27): both apps' new releases
