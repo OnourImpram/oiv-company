@@ -124,6 +124,20 @@ class Release(unittest.TestCase):
    for slug in ['catpulse','dogpulse','doomscroll']:
     t=(ROOT/d/slug/'index.html').read_text(encoding='utf-8');self.assertEqual(t.count('id="data-deletion"'),1,f'{d}/{slug}');self.assertIn(h,t);self.assertIn(s,t)
  def policy(self,d,slug):return plain((ROOT/d/slug/'index.html').read_text(encoding='utf-8'))
+ def test_six_app_pages_drop_the_claims_their_code_contradicts(self):
+  # 2026-12-22: each pattern is a sentence that was measured false against the app's code; EN and TR.
+  email=r'(?i)(consent, email us|onayınızı değiştirmek veya geri çekmek için bize e-posta)'
+  optout=r'(?i)diagnostics opt-out'
+  scrub=r'(?i)(free text is removed|serbest metin|beforeSend filter|beforeSend</code>)'
+  gone={'stroopsprint':[email,r'(?i)(until you give explicit consent|açık onay verene)'],
+        'aqualog':[email,optout,scrub,r'(?i)(only diagnostics it sends|tek tanılama verisidir|in the last sixty seconds|son altmış saniyede)'],
+        'blockzen':[email],'catstack':[email],
+        'carnivorouslog':[email,optout,scrub,r'(?i)(consent prompt|Personalized ads switch|in the Galaxy Store build it asks you to open the store app)'],
+        'doomscroll':[email,optout,scrub,r'(?i)(SQLite|portfolio-41|in-app notification|uygulama içi bir bildirim|Designed for Families|Aileler için Tasarlandı|only when you purchase a premium|yalnızca premium yükseltme satın aldığınızda)']}
+  for d in ['legal','tr/yasal']:
+   for slug,patterns in gone.items():
+    t=self.policy(d,slug);self.assertIn('onour@onourimpram.com',(ROOT/d/slug/'index.html').read_text(encoding='utf-8'))
+    for p in patterns:self.assertNotRegex(t,p,f'{d}/{slug}')
  def test_no_policy_claims_that_every_ad_request_is_non_personalised(self):
   # 2026-11-09 class sweep: the pages must not promise non personalised ads for every request; the Play build follows Google's consent form.
   legal=self.legal_pages();self.assertEqual(len(legal),60)

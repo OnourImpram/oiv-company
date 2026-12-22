@@ -33,8 +33,8 @@ DEL_TEXT = {
 # in each language is NEW (reader list); the second is verbatim from the sibling pages (tinybroadcast, managergym).
 DEL_OVERRIDE = {
     "doomscroll": {
-        "en": "You can permanently delete all your local data from Settings. Purchase records stay with Google Play and RevenueCat; to ask about those records, email us.",
-        "tr": "Yerel verilerinizin tümünü Ayarlar'dan kalıcı olarak silebilirsiniz. Satın alma kayıtları Google Play ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
+        "en": "You can permanently delete your local records and settings from Settings. Purchase records stay with Google Play and RevenueCat; to ask about those records, email us.",
+        "tr": "Yerel kayıtlarınızı ve ayarlarınızı Ayarlar'dan kalıcı olarak silebilirsiniz. Satın alma kayıtları Google Play ve RevenueCat'te kalır; bu kayıtlarla ilgili talepleriniz için bize e-posta gönderin.",
     }
 }
 # Effective date of the page, per app (Addendum 134 item 3 for DogPulse, Addendum 140 item 1 for DoomScroll, 2026-10-27): both apps' new releases
@@ -45,8 +45,8 @@ EFFECTIVE = {
         "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 27 Ekim 2026."),
     },
     "doomscroll": {
-        "en": ("Effective 2026-10-26.", "Effective 27 October 2026."),
-        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 27 Ekim 2026."),
+        "en": ("Effective 2026-10-26.", "Effective 22 December 2026."),
+        "tr": ("Yürürlük tarihi 2026-10-26.", "Yürürlük tarihi 22 Aralık 2026."),
     },
 }
 # Which kind of ads the app requests, per app (Addendum 137 item 2, 2026-10-27). The shared source copy lists six apps as "non-personalised only";
@@ -85,18 +85,90 @@ ADS_BULLET = {
     "doomscroll": {
         "en": ("* **DoomScroll.** DoomScroll shows one kind of ad: an optional rewarded ad that you start yourself on the game-over screen to earn a hint. It never shows a banner. "
                "Personalised ads are requested only when Google’s consent status allows it. If you are in the European Economic Area, the United Kingdom or Switzerland, "
-               "the app first shows Google’s consent form (User Messaging Platform). To change or withdraw your consent, email us."),
+               "the app first shows Google’s consent form (User Messaging Platform)."),
         "tr": ("* **DoomScroll.** DoomScroll tek tür reklam gösterir: oyun bitiş ekranında bir ipucu kazanmak için kendiniz başlattığınız, isteğe bağlı bir ödüllü reklam. Hiçbir zaman banner göstermez. "
                "Kişiselleştirilmiş reklamlar yalnızca Google’ın onay durumu izin verdiğinde istenir. Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre’deyseniz "
-               "uygulama önce Google’ın User Messaging Platform onay formunu gösterir. Onayınızı değiştirmek veya geri çekmek için bize e-posta gönderin."),
+               "uygulama önce Google’ın User Messaging Platform onay formunu gösterir."),
     },
 }
 WITHDRAW = {
     "dogpulse": {"en": "To change or withdraw your consent for personalised ads, email us at **{EMAIL}**.",
                  "tr": "Kişiselleştirilmiş reklamlar için onayınızı değiştirmek veya geri çekmek için **{EMAIL}** adresine e-posta gönderin."},
-    "doomscroll": {"en": "In DoomScroll, personalised ads are requested only when Google’s consent status allows it; to change or withdraw your consent, email us at **{EMAIL}**.",
-                   "tr": "DoomScroll’da kişiselleştirilmiş reklamlar yalnızca Google’ın onay durumu izin verdiğinde istenir; onayınızı değiştirmek veya geri çekmek için **{EMAIL}** adresine e-posta gönderin."},
+    "doomscroll": {"en": "In DoomScroll, personalised ads are requested only when Google’s consent status allows it.",
+                   "tr": "DoomScroll’da kişiselleştirilmiş reklamlar yalnızca Google’ın onay durumu izin verdiğinde istenir."},
 }
+# DoomScroll only (2026-12-22): sentences of the shared copy that the DoomScroll code contradicts (e0a3316: AsyncStorage, no crash SDK,
+# RevenueCat configured at start, privacy options in Settings). Exact text, each asserted once, so a changed source fails loudly.
+FIXES = {"doomscroll": {
+    "en": [
+        ('Last updated 2026-10-26.',
+         'Last updated 2026-12-22.', 1),
+        ('live in a local SQLite database on your phone.',
+         "live in the app's local storage on your phone.", 1),
+        ('When the app crashes, Sentry receives the crash report.',
+         'In apps that use Sentry, Sentry receives the crash report when the app crashes.', 1),
+        ('BlockZen and StroopSprint do not send crash reports to Sentry;',
+         'BlockZen, Cat Stack, DoomScroll and StroopSprint do not send crash reports to Sentry;', 2),
+        ('Every Hezarfen app uses an embedded SQLite database via the `expo-sqlite` library. Everything you create inside the app lives in that database, on your device, until you delete it.',
+         "Everything you create inside a Hezarfen app lives in the app's local storage, on your device, until you delete it.", 1),
+        ('live in the local SQLite database vary by app',
+         'live in local storage vary by app', 1),
+        ('### Sent to RevenueCat (only when you purchase a premium upgrade)',
+         '### Sent to RevenueCat', 1),
+        ('If you tap a buy button to upgrade to premium, RevenueCat handles the receipt validation. RevenueCat receives:',
+         'The app contacts RevenueCat when it starts, to check whether premium is active, and when you buy or restore a premium upgrade, to validate the receipt. RevenueCat receives:', 1),
+        ('Anonymous breadcrumbs leading up to the crash (which screens you opened, which buttons you tapped, in the last sixty seconds).',
+         "Breadcrumbs recorded before the crash (a record of recent app events, such as the app's log messages).", 1),
+        ('We intentionally do **not** send your name, email, location, or anything you typed into the app. The breadcrumbs are scrubbed by a `beforeSend` filter that removes any free-text payloads.',
+         'The apps do **not** add your name, email or location to a report.', 1),
+        ('which then stay in local SQLite.',
+         'which then stay on your device.', 1),
+        ("Local SQLite databases are protected by the operating system's app sandbox. They are not encrypted at the application layer by default, so a determined attacker with physical access to an unlocked device could read them.",
+         "The app's local storage is protected by the operating system's app sandbox. It is not encrypted at the application layer by default, so a determined attacker with physical access to an unlocked device could read it.", 1),
+        (' You can stop sending crash reports by enabling "Diagnostics opt-out" in Settings, where available.',
+         ' Where the app shows privacy options in Settings, you can change or withdraw your consent there.', 1),
+        ("The apps comply with Google Play's Designed for Families program guidelines and Apple's Kids Category guidelines where applicable, but they are not enrolled in those programs unless the listing on the store explicitly says so.\n",
+         '', 1),
+        (' Material changes (any change that broadens what data we collect or who receives it) trigger an in-app notification on first launch after the change.',
+         '', 1),
+        (' The canonical, machine-readable copy is at https://onourimpram.github.io/portfolio-41/privacy-policy. Any other copy is a derivative and may be out of date.',
+         '', 1),
+    ],
+    "tr": [
+        ('Son güncelleme 2026-10-26.',
+         'Son güncelleme 2026-12-22.', 1),
+        ('telefonunuzda yerel bir SQLite veritabanında yaşar.',
+         'telefonunuzdaki yerel uygulama depolamasında yaşar.', 1),
+        ('Uygulama çöktüğünde Sentry, çökme raporunu alır.',
+         'Sentry kullanan uygulamalarda, uygulama çöktüğünde çökme raporunu Sentry alır.', 1),
+        ("BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez;",
+         "BlockZen, Cat Stack, DoomScroll ve StroopSprint, Sentry'ye çökme raporu göndermez;", 2),
+        ('Her Hezarfen uygulaması, `expo-sqlite` kütüphanesi aracılığıyla gömülü bir SQLite veritabanı kullanır. Uygulama içinde oluşturduğunuz her şey, siz silene kadar cihazınızdaki bu veritabanında yaşar.',
+         'Bir Hezarfen uygulamasında oluşturduğunuz her şey, siz silene kadar cihazınızdaki yerel uygulama depolamasında yaşar.', 1),
+        ('Yerel SQLite veritabanında yaşayan veri türleri',
+         'Yerel depolamada yaşayan veri türleri', 1),
+        ("### RevenueCat'e gönderilir (yalnızca premium yükseltme satın aldığınızda)",
+         "### RevenueCat'e gönderilir", 1),
+        ('Premium yükseltme için bir satın alma düğmesine dokunursanız RevenueCat fatura doğrulamasını yönetir. RevenueCat şunları alır.',
+         "Uygulama, premium'un etkin olup olmadığını denetlemek için açılırken ve bir premium yükseltme satın aldığınızda ya da geri yüklediğinizde makbuzu doğrulamak için RevenueCat'e bağlanır. RevenueCat şunları alır.", 1),
+        ('Çökmeye giden anonim kırıntılar (son altmış saniyede hangi ekranları açtığınız, hangi düğmelere dokunduğunuz).',
+         'Çökmeden önce kaydedilen olay izleri (uygulamanın günlük iletileri gibi son uygulama olaylarının kaydı).', 1),
+        ('Adınızı, e-postanızı, konumunuzu veya uygulamaya yazdığınız hiçbir şeyi bilinçli olarak **göndermeyiz**. Kırıntılar, serbest metin yüklerini kaldıran bir `beforeSend` filtresi tarafından temizlenir.',
+         'Uygulamalar rapora adınızı, e-postanızı veya konumunuzu **eklemez**.', 1),
+        ("bu fotoğraflar da yerel SQLite'ta kalır.",
+         'bu fotoğraflar da cihazınızda kalır.', 1),
+        ('Yerel SQLite veritabanları işletim sisteminin uygulama korumalı alanı tarafından korunur. Uygulama katmanında varsayılan olarak şifrelenmezler, dolayısıyla kilidi açılmış bir cihaza fiziksel erişimi olan kararlı bir saldırgan onları okuyabilir.',
+         'Uygulamanın yerel depolaması işletim sisteminin uygulama korumalı alanı tarafından korunur. Uygulama katmanında varsayılan olarak şifrelenmez, dolayısıyla kilidi açılmış bir cihaza fiziksel erişimi olan kararlı bir saldırgan onu okuyabilir.', 1),
+        ("Uygulamalar, uygulanabilir olduğunda Google Play'in Aileler için Tasarlandı programı yönergelerine ve Apple'ın Çocuklar Kategorisi yönergelerine uyar, ancak mağaza ilanı bunu açıkça söylemediği sürece bu programlara kayıtlı değildir.\n",
+         '', 1),
+        (' Önemli değişiklikler (topladığımız veriyi veya alanları genişleten herhangi bir değişiklik), değişiklikten sonraki ilk açılışta uygulama içi bir bildirim tetikler.',
+         '', 1),
+        (' Kanonik, makine tarafından okunabilir kopya https://onourimpram.github.io/portfolio-41/privacy-policy adresindedir. Diğer her kopya türevdir ve güncel olmayabilir.',
+         '', 1),
+        (' Mevcut olduğunda Ayarlar\'daki "Tanılama dışı bırakma" seçeneğini etkinleştirerek çökme raporlarını göndermeyi durdurabilirsiniz.',
+         " Uygulama Ayarlar'da gizlilik seçeneklerini gösteriyorsa onayınızı oradan değiştirebilir veya geri çekebilirsiniz.", 1),
+    ],
+}}
 ADS_PREFIX = {"en": ("* **Only non-personalised ads (", "* **Consent decides (", "In the apps that ask for personalisation consent ("),
               "tr": ("* **Yalnızca kişiselleştirilmemiş reklamlar (", "* **Onay belirler (", "Kişiselleştirme onayı isteyen uygulamalarda (")}
 WITHDRAW_TAIL = {"en": " You can stop sending crash reports", "tr": " Mevcut olduğunda Ayarlar"}
@@ -208,6 +280,9 @@ def page(tpl, slug, lang):
         assert md.count(old) == 1, (slug, lang, old)
         md = md.replace(old, new)
     md = per_app_ads(md, slug, lang)
+    for old, new, n in FIXES.get(slug, {}).get(lang, []):
+        assert md.count(old) == n, (slug, lang, old)
+        md = md.replace(old, new)
     lead, body = md_to_html(md, lang, slug)
     title = TITLE[lang].format(n=name)
     main = (f'<main id="main" tabindex="-1"><section class="inner-hero dark section" data-od-id="intro"><div class="container">'
