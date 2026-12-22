@@ -200,4 +200,16 @@ class Release(unittest.TestCase):
    for slug in ['backlogbloom','catpulse','kiyi','managergym','pathwayslab','platekind','recalldock','tinybroadcast','clocktopus']:
     self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
   self.assertIn('Google Play sürümünde Premium',self.policy('tr/yasal','catpulse'))
+ def test_consent_is_not_changed_by_email(self):
+  # 2026-12-23: the consent answer lives on the phone (Google's form), so an e-mail cannot change it.
+  for d in ['legal','tr/yasal']:
+   for slug in ['backlogbloom']:
+    self.assertNotRegex(self.policy(d,slug),r'consent, email us|geri çekmek için bize e-posta',f'{d}/{slug}')
+ def test_multi_store_pages_name_no_single_platform(self):
+  # 2026-12-23: the same page is linked from the Galaxy Store and App Store builds.
+  for d in ['legal','tr/yasal']:
+   for slug in ['backlogbloom']:
+    t=self.policy(d,slug)
+    self.assertNotRegex(t,r'Google Play package|Google Play paket kimliği|Google Play and RevenueCat|Google Play ve RevenueCat|turn [^.]*off[^.]*Android settings|in Settings or in Android settings|Android ayarlarından[^.;]*kapatabilirsiniz|(?<!On Android, )[Yy]ou can reset or delete (your advertising ID|it) in Android settings|Android ayarlarından sıfırlayabilir veya silebilirsiniz\.',f'{d}/{slug}')
+    self.assertRegex(t,r'iOS Settings|iOS Ayarlar',f'{d}/{slug}')
 if __name__=='__main__':unittest.main(verbosity=2)
