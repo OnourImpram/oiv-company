@@ -139,7 +139,8 @@ class Release(unittest.TestCase):
     t=self.policy(d,slug);self.assertIn('onour@onourimpram.com',(ROOT/d/slug/'index.html').read_text(encoding='utf-8'))
     for p in patterns:self.assertNotRegex(t,p,f'{d}/{slug}')
   # Independent reading (same day): withdraw path on the Turkish CarnivorousLog page, no surplus detail, no Play-only wording on AquaLog.
-  self.assertIn('Seçiminizi daha sonra uygulamadaki gizlilik seçeneklerinden',self.policy('tr/yasal','carnivorouslog'))
+  # vc11 (8f24619a) has no entry that reopens the form, so the path is conditional (6th reading).
+  self.assertIn('gizlilik seçeneklerini gösteriyorsa onayınızı oradan',self.policy('tr/yasal','carnivorouslog'))
   surplus=r'(?i)(does not filter (or limit )?the breadcrumbs|süzmez|%20|sampled at 20%)';play_only=r'(Google Play transaction receipt|Google Play işlem makbuz|under your Google account|Google hesabınız|stay with Google Play|Google Play ve RevenueCat)'
   for d in ['legal','tr/yasal']:
    self.assertNotRegex(self.policy(d,'aqualog'),surplus,d);self.assertNotRegex(self.policy(d,'aqualog'),play_only,d)
@@ -219,4 +220,13 @@ class Release(unittest.TestCase):
   for d in ['legal','tr/yasal']:
    for slug in ['adhdflow','aqualog','carnivorouslog','catstack','clocktopus','dogpulse','kiyi','stroopsprint','jarwise','mossloop','orbitpal','pebblepath','sproutsprint','backlogbloom','catpulse','managergym','pathwayslab','platekind','recalldock','tinybroadcast','doomscroll']:
     self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
+ def test_withdraw_path_sentences_fit_the_published_builds(self):
+  # 2026-12-23: the Play builds of AquaLog (vc27) and CarnivorousLog (vc11) have no entry that reopens the form; DogPulse also sends performance traces.
+  for d in ['legal','tr/yasal']:
+   for slug in ['aqualog','carnivorouslog']:
+    self.assertNotRegex(self.policy(d,slug),r'from the privacy options in the app|uygulamadaki gizlilik seçeneklerinden|Settings shows Ad privacy choices',f'{d}/{slug}')
+    self.assertRegex(self.policy(d,slug),r'Where the app shows privacy options in Settings|gizlilik seçeneklerini gösteriyorsa',f'{d}/{slug}')
+   self.assertNotRegex(self.policy(d,'dogpulse'),r'only on crash|yalnızca çökme durumunda|free-text|serbest metin|Android vitals',d)
+   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','catstack']:
+    self.assertNotRegex(self.policy(d,slug),r'you can allow or stop tracking in iOS Settings|izlemeye iOS Ayarlar',f'{d}/{slug}')
 if __name__=='__main__':unittest.main(verbosity=2)

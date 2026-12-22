@@ -105,8 +105,8 @@ WITHDRAW = {
 # DoomScroll only (2026-12-22): sentences of the shared copy that the DoomScroll code contradicts (e0a3316: AsyncStorage, no crash SDK,
 # RevenueCat configured at start, privacy options in Settings). Exact text, each asserted once, so a changed source fails loudly.
 FIXES = {"dogpulse": {
-    "en": [('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1)],
-    "tr": [('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1)],
+    "en": [('### Sent to Sentry (only on crash)', '### Sent to Sentry', 1), ('We intentionally do **not** send your name, email, location, or anything you typed into the app. The breadcrumbs are scrubbed by a `beforeSend` filter that removes any free-text payloads.', 'The app does **not** add your name, email or location to a report.', 1), ('BlockZen and StroopSprint do not send crash reports to Sentry; their crash and performance data come from Android vitals in Google Play Console.', 'BlockZen and StroopSprint do not send crash reports to Sentry.', 2), ('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1)],
+    "tr": [("### Sentry'e gönderilir (yalnızca çökme durumunda)", "### Sentry'ye gönderilir", 1), ('Adınızı, e-postanızı, konumunuzu veya uygulamaya yazdığınız hiçbir şeyi bilinçli olarak **göndermeyiz**. Kırıntılar, serbest metin yüklerini kaldıran bir `beforeSend` filtresi tarafından temizlenir.', 'Uygulama rapora adınızı, e-postanızı veya konumunuzu **eklemez**.', 1), ("BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez; bu uygulamaların çökme ve performans verileri Google Play Console'daki Android vitals üzerinden gelir.", "BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez.", 2), ('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1)],
 }, "doomscroll": {
     "en": [
         ('Last updated 2026-10-26.',
