@@ -120,7 +120,8 @@ class Release(unittest.TestCase):
  def test_stopped_sentry_claims_are_gone_from_blockzen_and_stroopsprint(self):
   for d in ['legal','tr/yasal']:
    for slug in ['blockzen','stroopsprint']:
-    t=(ROOT/d/slug/'index.html').read_text(encoding='utf-8');self.assertNotRegex(t,r'(?i)sentry');self.assertRegex(t,r'Android vitals')
+    t=(ROOT/d/slug/'index.html').read_text(encoding='utf-8');self.assertNotRegex(t,r'(?i)sentry')
+    if slug=='stroopsprint':self.assertRegex(t,r'Android vitals')
  def test_data_deletion_section_on_three_apps(self):
   # Addendum 90 (2026-10-26): a #data-deletion anchor with the local-delete and the email-for-third-party sentences, EN and TR.
   for d,h,s in [('legal','Data deletion','ask about those records, email us.'),('tr/yasal','Veri silme','bize e-posta gönderin.')]:
@@ -134,7 +135,7 @@ class Release(unittest.TestCase):
   scrub=r'(?i)(free text is removed|serbest metin|beforeSend filter|beforeSend</code>)'
   gone={'stroopsprint':[email,r'(?i)(until you give explicit consent|açık onay verene)'],
         'aqualog':[email,optout,scrub,r'(?i)(only diagnostics it sends|tek tanılama verisidir|in the last sixty seconds|son altmış saniyede)'],
-        'catstack':[email],
+        'blockzen':[email],'catstack':[email],
         'carnivorouslog':[email,optout,scrub,r'(?i)(consent prompt|Personalized ads switch|in the Galaxy Store build it asks you to open the store app)'],
         'doomscroll':[email,optout,scrub,r'(?i)(SQLite|portfolio-41|in-app notification|uygulama içi bir bildirim|Designed for Families|Aileler için Tasarlandı|only when you purchase a premium|yalnızca premium yükseltme satın aldığınızda)']}
   for d in ['legal','tr/yasal']:
@@ -149,7 +150,7 @@ class Release(unittest.TestCase):
    self.assertNotRegex(self.policy(d,'aqualog'),surplus,d);self.assertNotRegex(self.policy(d,'aqualog'),play_only,d)
    self.assertNotRegex(self.policy(d,'doomscroll'),r'(?i)(read from this database|veritabanından|only on crash|yalnızca çökme|Android vitals)',d)
   for d in ['legal','tr/yasal']:
-   for slug in ['catstack']:self.assertNotRegex(self.policy(d,slug),r'Android vitals',f'{d}/{slug}')
+   for slug in ['catstack','blockzen']:self.assertNotRegex(self.policy(d,slug),r'Android vitals',f'{d}/{slug}')
   self.assertNotRegex(self.policy('tr/yasal','carnivorouslog'),surplus);self.assertNotRegex(self.policy('legal','carnivorouslog'),surplus)
   self.assertNotIn('no camera, photo library',self.policy('legal','carnivorouslog'))
   self.assertNotRegex(self.policy('legal','carnivorouslog'),r'(removes any email address|this filtering does not apply)')
@@ -178,7 +179,7 @@ class Release(unittest.TestCase):
  def test_purchase_sentences_name_no_single_store(self):
   # 2026-12-22: the store the app was installed from handles the purchase. CarnivorousLog EN keeps its sentence: it is scoped to the Google Play build.
   named=r"(Google Play processes the purchase|Google Play, Google hesabınız kapsamında|Google Play transaction receipt|receipt from Google Play \(|Google Play işlem makbuz|Google Play.den \(uygulamayı|stay with Google Play and RevenueCat|stay with Google Play, Samsung|Satın alma kayıtları Google Play, Samsung|Google Play ve RevenueCat)"
-  for d,slug in [('legal','stroopsprint'),('tr/yasal','stroopsprint'),('legal','catstack'),('tr/yasal','catstack'),('tr/yasal','carnivorouslog'),('legal','doomscroll'),('tr/yasal','doomscroll')]:
+  for d,slug in [('legal','stroopsprint'),('tr/yasal','stroopsprint'),('legal','catstack'),('tr/yasal','catstack'),('tr/yasal','carnivorouslog'),('legal','doomscroll'),('tr/yasal','doomscroll'),('legal','blockzen'),('tr/yasal','blockzen')]:
    self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
  def test_data_deletion_section_names_samsung_iap_and_the_company_address(self):
   # The Samsung data-deletion link points at #data-deletion: the section itself (up to its closing paragraph) must say what is kept, by whom, and where to write.
@@ -209,12 +210,12 @@ class Release(unittest.TestCase):
  def test_consent_is_not_changed_by_email(self):
   # 2026-12-23: the consent answer lives on the phone (Google's form), so an e-mail cannot change it.
   for d in ['legal','tr/yasal']:
-   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','aqualog','catstack','catpulse','kiyi','recalldock','tinybroadcast','dogpulse','doomscroll','carnivorouslog','stroopsprint']:
+   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','aqualog','catstack','catpulse','kiyi','recalldock','tinybroadcast','dogpulse','doomscroll','carnivorouslog','stroopsprint','blockzen']:
     self.assertNotRegex(self.policy(d,slug),r'consent, email us|geri çekmek için bize e-posta',f'{d}/{slug}')
  def test_multi_store_pages_name_no_single_platform(self):
   # 2026-12-23: the same page is linked from the Galaxy Store and App Store builds.
   for d in ['legal','tr/yasal']:
-   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','aqualog','catstack']:
+   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','aqualog','catstack','blockzen']:
     t=self.policy(d,slug)
     self.assertNotRegex(t,r'Google Play package|Google Play paket kimliği|Google Play and RevenueCat|Google Play ve RevenueCat|turn [^.]*off[^.]*Android settings|in Settings or in Android settings|Android ayarlarından[^.;]*kapatabilirsiniz|(?<!On Android, )[Yy]ou can reset or delete (your advertising ID|it) in Android settings|Android ayarlarından sıfırlayabilir veya silebilirsiniz\.',f'{d}/{slug}')
     self.assertRegex(t,r'iOS Settings|iOS Ayarlar',f'{d}/{slug}')
@@ -223,7 +224,7 @@ class Release(unittest.TestCase):
   # 2026-12-23: purchases are made in whichever store the app came from; a billing permission line is scoped to the Google Play build.
   named=r"(billed through Google Play|restored through Google Play\.|Google Play üzerinden (satın alınabilmesi|faturalandırılan)|(?<!In the Google Play build, )Google Play processes|Google Play satın alma işleminin|Purchase records stay with Google Play|Satın alma kayıtları Google Play|cancel at any time in Google Play|Google Play'den istediğiniz|Google Play's refund|Google Play'in iade|works with Google to confirm|doğrulamak için Google ile|held by RevenueCat, Google Play, Sentry|RevenueCat, Google Play, Sentry|\(BILLING\): (Premium|KIYI)|(?<!in the Google Play build, Google Play billing \(BILLING\), used when you )buy or restore (Premium|KIYI Night Pack \(PRO\))\.)"
   for d in ['legal','tr/yasal']:
-   for slug in ['adhdflow','aqualog','carnivorouslog','catstack','clocktopus','dogpulse','kiyi','stroopsprint','jarwise','mossloop','orbitpal','pebblepath','sproutsprint','backlogbloom','catpulse','managergym','pathwayslab','platekind','recalldock','tinybroadcast','doomscroll']:
+   for slug in ['adhdflow','aqualog','carnivorouslog','catstack','clocktopus','dogpulse','kiyi','stroopsprint','jarwise','mossloop','orbitpal','pebblepath','sproutsprint','backlogbloom','catpulse','managergym','pathwayslab','platekind','recalldock','tinybroadcast','doomscroll','blockzen']:
     self.assertNotRegex(self.policy(d,slug),named,f'{d}/{slug}')
  def test_withdraw_path_sentences_fit_the_published_builds(self):
   # 2026-12-23: the Play builds of AquaLog (vc27) and CarnivorousLog (vc11) have no entry that reopens the form; DogPulse also sends performance traces.
@@ -232,7 +233,7 @@ class Release(unittest.TestCase):
     self.assertNotRegex(self.policy(d,slug),r'from the privacy options in the app|uygulamadaki gizlilik seçeneklerinden|Settings shows Ad privacy choices',f'{d}/{slug}')
     self.assertRegex(self.policy(d,slug),r'Where the app shows privacy options in Settings|gizlilik seçeneklerini gösteriyorsa',f'{d}/{slug}')
    self.assertNotRegex(self.policy(d,'dogpulse'),r'only on crash|yalnızca çökme durumunda|free-text|serbest metin|Android vitals',d)
-   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','catstack']:
+   for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','catstack','blockzen']:
     self.assertNotRegex(self.policy(d,slug),r'you can allow or stop tracking in iOS Settings|izlemeye iOS Ayarlar',f'{d}/{slug}')
  def test_shared_copy_pages_have_no_time_window_and_spell_sentry_correctly(self):
   # 2026-12-23: the SDK bounds breadcrumbs by count, not by time; the Turkish dative is Sentry'ye.
