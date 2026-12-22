@@ -105,8 +105,8 @@ WITHDRAW = {
 # DoomScroll only (2026-12-22): sentences of the shared copy that the DoomScroll code contradicts (e0a3316: AsyncStorage, no crash SDK,
 # RevenueCat configured at start, privacy options in Settings). Exact text, each asserted once, so a changed source fails loudly.
 FIXES = {"dogpulse": {
-    "en": [('### Sent to Sentry (only on crash)', '### Sent to Sentry', 1), ('We intentionally do **not** send your name, email, location, or anything you typed into the app. The breadcrumbs are scrubbed by a `beforeSend` filter that removes any free-text payloads.', 'The app does **not** add your name, email or location to a report.', 1), ('BlockZen and StroopSprint do not send crash reports to Sentry; their crash and performance data come from Android vitals in Google Play Console.', 'BlockZen and StroopSprint do not send crash reports to Sentry.', 2), ('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1)],
-    "tr": [("### Sentry'e gönderilir (yalnızca çökme durumunda)", "### Sentry'ye gönderilir", 1), ('Adınızı, e-postanızı, konumunuzu veya uygulamaya yazdığınız hiçbir şeyi bilinçli olarak **göndermeyiz**. Kırıntılar, serbest metin yüklerini kaldıran bir `beforeSend` filtresi tarafından temizlenir.', 'Uygulama rapora adınızı, e-postanızı veya konumunuzu **eklemez**.', 1), ("BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez; bu uygulamaların çökme ve performans verileri Google Play Console'daki Android vitals üzerinden gelir.", "BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez.", 2), ('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1)],
+    "en": [('which buttons you tapped, in the last sixty seconds).', 'which buttons you tapped).', 1), ('### Sent to Sentry (only on crash)', '### Sent to Sentry', 1), ('We intentionally do **not** send your name, email, location, or anything you typed into the app. The breadcrumbs are scrubbed by a `beforeSend` filter that removes any free-text payloads.', 'The app does **not** add your name, email or location to a report.', 1), ('BlockZen and StroopSprint do not send crash reports to Sentry; their crash and performance data come from Android vitals in Google Play Console.', 'BlockZen and StroopSprint do not send crash reports to Sentry.', 2), ('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1)],
+    "tr": [('Çökmeye giden anonim kırıntılar (son altmış saniyede hangi ekranları', 'Çökmeye giden anonim kırıntılar (hangi ekranları', 1), ("veri bölgesindeki Sentry'e raporlar", "veri bölgesindeki Sentry'ye raporlar", 1), ("### Sentry'e gönderilir (yalnızca çökme durumunda)", "### Sentry'ye gönderilir", 1), ('Adınızı, e-postanızı, konumunuzu veya uygulamaya yazdığınız hiçbir şeyi bilinçli olarak **göndermeyiz**. Kırıntılar, serbest metin yüklerini kaldıran bir `beforeSend` filtresi tarafından temizlenir.', 'Uygulama rapora adınızı, e-postanızı veya konumunuzu **eklemez**.', 1), ("BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez; bu uygulamaların çökme ve performans verileri Google Play Console'daki Android vitals üzerinden gelir.", "BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez.", 2), ('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1)],
 }, "doomscroll": {
     "en": [
         ('Last updated 2026-10-26.',
@@ -146,7 +146,7 @@ FIXES = {"dogpulse": {
         (' The canonical, machine-readable copy is at https://onourimpram.github.io/portfolio-41/privacy-policy. Any other copy is a derivative and may be out of date.',
          '', 1),
     ],
-    "tr": [
+    "tr": [("veri bölgesindeki Sentry'e raporlar", "veri bölgesindeki Sentry'ye raporlar", 1), 
         ('Son güncelleme 2026-10-26.',
          'Son güncelleme 2026-12-23.', 1),
         ('telefonunuzda yerel bir SQLite veritabanında yaşar.',

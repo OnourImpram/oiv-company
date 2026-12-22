@@ -229,4 +229,9 @@ class Release(unittest.TestCase):
    self.assertNotRegex(self.policy(d,'dogpulse'),r'only on crash|yalnızca çökme durumunda|free-text|serbest metin|Android vitals',d)
    for slug in ['backlogbloom','clocktopus','managergym','pathwayslab','platekind','catstack']:
     self.assertNotRegex(self.policy(d,slug),r'you can allow or stop tracking in iOS Settings|izlemeye iOS Ayarlar',f'{d}/{slug}')
+ def test_shared_copy_pages_have_no_time_window_and_spell_sentry_correctly(self):
+  # 2026-12-23: the SDK bounds breadcrumbs by count, not by time; the Turkish dative is Sentry'ye.
+  for d in ['legal','tr/yasal']:
+   for slug in ['dogpulse','doomscroll']:
+    self.assertNotRegex(self.policy(d,slug),r"sixty seconds|altmış saniye|Sentry'e ",f'{d}/{slug}')
 if __name__=='__main__':unittest.main(verbosity=2)
