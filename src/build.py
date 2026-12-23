@@ -74,7 +74,7 @@ def build(lang,key,body,title,summary=None,extra=None):
 <dialog id="site-search" aria-labelledby="search-title" class="search-dialog"><div class="search-dialog-inner"><div class="dialog-heading"><h2 id="search-title">{d['searchLabel']}</h2><button class="close-search icon-button" type="button" aria-label="{d['close']}">{icon('close')}</button></div><label class="sr-only" for="search-input">{d['searchLabel']}</label><input type="search" id="search-input" placeholder="{d['searchPlaceholder']}" maxlength="80" autocomplete="off"><p class="search-help">{d['searchHint']}</p><div id="search-results" aria-live="polite" data-empty="{d['searchEmpty']}"></div></div></dialog>
 <div class="toast" role="status" aria-live="polite" hidden></div>
 </body></html>'''
- target=OUT/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(output,encoding='utf-8')
+ target=OUT/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(output,encoding='utf-8',newline='\n')
 
 def link(lang,key,anchor=''):return '{{root}}'+ROUTES[lang][key]+anchor
 
@@ -222,6 +222,12 @@ def app_policies(lang):
  for a in APP_PRIVACY['apps']:
   c=a[lang];name=esc(a['name']);eff=a.get('effective',APP_PRIVACY['effective'])[lang]
   title=(f'{name} gizlilik politikası' if tr else f'{name} privacy policy')
+  # handBody (2026-12-23): a page whose text is written by hand keeps its <main> content in that file, and this language's
+  # fields above are then used only for the meta description (summary). Edit the file, never docs/.
+  hand=a.get('handBody',{}).get(lang)
+  if hand:
+   build(lang,'app-'+a['slug'],(ROOT/hand).read_text(encoding='utf-8').removesuffix('\n'),title+' | OIV',c['summary'])
+   continue
   lead=(f'Yürürlük tarihi: {eff}.' if tr else f'Effective {eff}.')
   if not a.get('multiStore'):lead+=(f' Google Play paket kimliği: {a["package"]}.' if tr else f' Google Play package: {a["package"]}.')
   body=intro(lang,d['privacy'],title,lead)
@@ -301,19 +307,19 @@ def main():
   records[lang]+=[{'title':name,'text':d[pid+'Copy'],'href':ROUTES[lang]['work']+'#'+pid} for pid,name in [('mergen','Mergen Verdict'),('mneme','mneme Record')]]
   records[lang]+=[{'title':d['nav'][i],'text':d['description'],'href':ROUTES[lang][k]} for i,k in [(3,'about'),(4,'resources'),(5,'contact')]]
   records[lang]+=[{'title':a['name'],'text':a[lang]['short'],'href':ROUTES[lang]['store-'+a['slug']]} for a in APPS['apps']]
- (OUT/'assets/js/search-data.js').write_text('window.OIV_SEARCH = '+json.dumps(records,ensure_ascii=False)+';\n',encoding='utf-8')
+ (OUT/'assets/js/search-data.js').write_text('window.OIV_SEARCH = '+json.dumps(records,ensure_ascii=False)+';\n',encoding='utf-8',newline='\n')
  (OUT/'downloads').mkdir(exist_ok=True)
  for lang in ('en','tr'):
   d=DATA[lang];lines=[d['resourcesPage']['brief'],'ONOUR IMPRAM VENTURES LTD','',d['contactIntro'],'']
   questions=['Hangi problemi çözmek istiyorsunuz','Mevcut süreç nasıl işliyor','Kimler kullanacak veya eğitime katılacak','Hangi veri ve araçlar kullanılacak','Başarıyı neye göre değerlendireceksiniz','Hangi adımlarda insan onayı gerekiyor'] if lang=='tr' else ['What problem are you trying to solve','How does the current process work','Who will use the system or attend the training','What data and tools will be involved','How will you evaluate success','Which actions need human approval']
   for i,q in enumerate(questions):lines.extend([str(i+1)+'. '+q,'',''])
   lines+=['onour@onourimpram.com',SITE['url'],d['contactPage']['helper']]
-  (OUT/f'downloads/oiv-discussion-{lang}.txt').write_text('\n'.join(lines),encoding='utf-8')
+  (OUT/f'downloads/oiv-discussion-{lang}.txt').write_text('\n'.join(lines),encoding='utf-8',newline='\n')
  paths=[v for m in ROUTES.values() for v in m.values()]
- (OUT/'sitemap.xml').write_text(sitemap(),encoding='utf-8')
- (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE['url']+'/sitemap.xml\n',encoding='utf-8')
+ (OUT/'sitemap.xml').write_text(sitemap(),encoding='utf-8',newline='\n')
+ (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE['url']+'/sitemap.xml\n',encoding='utf-8',newline='\n')
  (OUT/'.nojekyll').touch()
- if not (OUT/'CNAME').exists():(OUT/'CNAME').write_text(SITE['url'].split('//')[1],encoding='utf-8')
+ if not (OUT/'CNAME').exists():(OUT/'CNAME').write_text(SITE['url'].split('//')[1],encoding='utf-8',newline='\n')
  (OUT/'404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | OIV</title><link rel="stylesheet" href="/assets/css/site.css"></head><body><main class="not-found dark"><h1>A different way forward.</h1><p>This page could not be found.</p><a class="button button-gold" href="/">Return to OIV</a><p lang="tr">Bu sayfa bulunamadı. <a href="/tr/">Türkçe ana sayfaya dönün.</a></p></main></body></html>''',encoding='utf-8')
  print('Generated',len(paths)+1,'HTML pages, local search index, downloads and metadata.')
 if __name__=='__main__':main()

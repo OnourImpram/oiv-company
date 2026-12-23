@@ -193,6 +193,7 @@
   },
   {
    "slug": "catpulse",
+   "handBody": {"en": "src/elle-sayfalar/catpulse.en.html"},
    "name": "CatPulse",
    "package": "com.hezarfen.catpulse",
    "consentByEmail": false,
@@ -285,6 +286,7 @@
   },
   {
    "slug": "carnivorouslog",
+   "handBody": {"en": "src/elle-sayfalar/carnivorouslog.en.html"},
    "name": "CarnivorousLog",
    "package": "com.hezarfen.carnivorouslog",
    "consentByEmail": false,
