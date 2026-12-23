@@ -126,6 +126,9 @@ FIXES = {"dogpulse": {
         (' Önemli değişiklikler (topladığımız veriyi veya alanları genişleten herhangi bir değişiklik), değişiklikten sonraki ilk açılışta uygulama içi bir bildirim tetikler.', '', 1)],
 }, "doomscroll": {
     "en": [
+        # 2026-12-23: the app is also sold outside Google Play and the App Store, so receipt and refund name the store the reader used.
+        ('* Your Google Play or App Store transaction receipt (', '* Your transaction receipt from the store you got the app from (', 1),
+        ('the transaction id from your Google Play or App Store account so', 'the transaction id from your account in the store you got the app from so', 1),
         ('Last updated 2026-10-26.',
          'Last updated 2026-12-23.', 1),
         ('live in a local SQLite database on your phone.',
@@ -164,6 +167,8 @@ FIXES = {"dogpulse": {
          '', 1),
     ],
     "tr": [("veri bölgesindeki Sentry'e raporlar", "veri bölgesindeki Sentry'ye raporlar", 1), 
+        ('* Google Play veya App Store işlem makbuzunuz (', '* Uygulamayı aldığınız mağazadaki işlem makbuzunuz (', 1),
+        ('Google Play veya App Store hesabınızdan işlem kimliğini', 'uygulamayı aldığınız mağazadaki hesabınızdan işlem kimliğini', 1),
         ('Son güncelleme 2026-10-26.',
          'Son güncelleme 2026-12-23.', 1),
         ('telefonunuzda yerel bir SQLite veritabanında yaşar.',
