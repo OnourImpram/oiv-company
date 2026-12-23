@@ -65,6 +65,8 @@ EFFECTIVE = {
 #    ads.ts:277, comment :274-276) differ, so the page says what holds for both: personalised ads only when Google's consent status allows
 #    it; the consent form is shown first (ads.ts:96-97 at e854b4f, :142-143 at the tip); one optional rewarded ad on the game-over screen
 #    (SessionSummaryScreen.tsx:62,128), no banner (AdBanner.tsx:15).
+#    2026-12-23: the next build (12040ea) adds a banner on the main menu and in Settings, none during a run (app/(tabs)/index.tsx,
+#    app/(tabs)/settings.tsx), so the page names both formats in words that hold for the live build too.
 BUILD_CONSENT = {
     "en": ("If you are in the European Economic Area, the United Kingdom or Switzerland, the app first shows Google’s consent form (User Messaging Platform) and requests ads only when Google’s consent status allows it. "
            "If you do not agree to personalised ads, Google can still show non personalised ads, which use the same technical data for delivery, frequency limits, reporting and fraud prevention but are not based on your past activity. "
@@ -88,10 +90,10 @@ ADS_BULLET = {
     "dogpulse": {"en": "* **DogPulse: consent decides.** " + DOGPULSE_FORMATS["en"] + " " + BUILD_CONSENT["en"],
                  "tr": "* **DogPulse: onay belirler.** " + DOGPULSE_FORMATS["tr"] + " " + BUILD_CONSENT["tr"]},
     "doomscroll": {
-        "en": ("* **DoomScroll.** DoomScroll shows one kind of ad: an optional rewarded ad that you start yourself on the game-over screen to earn a hint. It never shows a banner. "
+        "en": ("* **DoomScroll.** DoomScroll offers an optional rewarded ad that you start yourself on the game-over screen to earn a hint. Depending on the app version, the free version can also show a banner ad on the main menu and in Settings. No banner is shown during a run. "
                "Personalised ads are requested only when Google’s consent status allows it. If you are in the European Economic Area, the United Kingdom or Switzerland, "
                "the app first shows Google’s consent form (User Messaging Platform)."),
-        "tr": ("* **DoomScroll.** DoomScroll tek tür reklam gösterir: oyun bitiş ekranında bir ipucu kazanmak için kendiniz başlattığınız, isteğe bağlı bir ödüllü reklam. Hiçbir zaman banner göstermez. "
+        "tr": ("* **DoomScroll.** DoomScroll, oyun bitiş ekranında ipucu kazanmak için kendiniz başlattığınız, isteğe bağlı bir ödüllü reklam sunar. Uygulama sürümüne bağlı olarak ücretsiz sürüm ana menüde ve Ayarlar’da banner reklam da gösterebilir. Oyun sırasında banner gösterilmez. "
                "Kişiselleştirilmiş reklamlar yalnızca Google’ın onay durumu izin verdiğinde istenir. Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre’deyseniz "
                "uygulama önce Google’ın User Messaging Platform onay formunu gösterir."),
     },
