@@ -13,7 +13,7 @@
      },
      {
       "h": "Subscriptions",
-      "html": "<p>Subscriptions are handled by RevenueCat, which works with Apple and Google to confirm what you have bought. RevenueCat receives an anonymous identifier for your installation and the purchase history attached to it. It does not receive your tasks or your plan.</p><p>Payment itself happens in the App Store or Google Play. We never see your card details.</p>"
+      "html": "<p>Subscriptions are handled by RevenueCat, which works with the store you got the app from to confirm what you have bought. RevenueCat receives an anonymous identifier for your installation and the purchase history attached to it. It does not receive your tasks or your plan.</p><p>Payment itself happens in the store you got the app from. We never see your card details.</p>"
      },
      {
       "h": "Advertising",
@@ -43,7 +43,7 @@
     "cards": [
      {
       "h": "Subscriptions",
-      "html": "<p>ADHDFlow offers a monthly and an annual subscription. The price shown on the subscription screen is the price you pay, in your own currency, and it is the price the store charges. If a free trial is offered on the annual plan, the store's purchase screen states its length before you confirm; you can cancel during the trial and pay nothing.</p><p>Subscriptions renew automatically at the end of each period unless you cancel at least 24 hours before it ends. Your account is charged for renewal within the 24 hours before the period ends.</p><p>You can cancel at any time in your App Store or Google Play account settings. Cancelling stops the next renewal; it does not end the period you have already paid for, and you keep everything until that period runs out. The subscription screen has a Manage button that takes you straight there.</p>"
+      "html": "<p>ADHDFlow offers a monthly and an annual subscription. The price shown on the subscription screen is the price you pay, in your own currency, and it is the price the store charges. If a free trial is offered on the annual plan, the store's purchase screen states its length before you confirm; you can cancel during the trial and pay nothing.</p><p>Subscriptions renew automatically at the end of each period unless you cancel at least 24 hours before it ends. Your account is charged for renewal within the 24 hours before the period ends.</p><p>You can cancel at any time in your account settings in the store you got the app from. Cancelling stops the next renewal; it does not end the period you have already paid for, and you keep everything until that period runs out. The subscription screen has a Manage button that takes you straight there.</p>"
      },
      {
       "h": "What a subscription changes",
@@ -51,7 +51,7 @@
      },
      {
       "h": "Refunds",
-      "html": "<p>Refunds are handled by Apple and Google under their own policies, not by us. We cannot issue them directly, but we will not stand in the way of one.</p>"
+      "html": "<p>Refunds are handled by the store you got the app from under its own policies, not by us. We cannot issue them directly, but we will not stand in the way of one.</p>"
      },
      {
       "h": "What this app is not",
@@ -77,7 +77,7 @@
      },
      {
       "h": "Abonelikler",
-      "html": "<p>Abonelikler, satın aldıklarını doğrulamak için Apple ve Google ile çalışan RevenueCat tarafından yürütülür. RevenueCat kurulumun için anonim bir tanımlayıcı ve ona bağlı satın alma geçmişini alır. Görevlerini ya da planını almaz.</p><p>Ödemenin kendisi App Store'da ya da Google Play'de gerçekleşir. Kart bilgilerini asla görmeyiz.</p>"
+      "html": "<p>Abonelikler, satın aldıklarını doğrulamak için uygulamayı aldığın mağazayla çalışan RevenueCat tarafından yürütülür. RevenueCat kurulumun için anonim bir tanımlayıcı ve ona bağlı satın alma geçmişini alır. Görevlerini ya da planını almaz.</p><p>Ödemenin kendisi uygulamayı aldığın mağazada gerçekleşir. Kart bilgilerini asla görmeyiz.</p>"
      },
      {
       "h": "Reklam",
@@ -107,7 +107,7 @@
     "cards": [
      {
       "h": "Abonelikler",
-      "html": "<p>ADHDFlow aylık ve yıllık abonelik sunar. Abonelik ekranında gösterilen fiyat, kendi para biriminde ödeyeceğin fiyattır ve mağazanın tahsil ettiği fiyattır. Yıllık planda ücretsiz deneme sunuluyorsa mağazanın satın alma ekranı onaylamadan önce süresini belirtir; deneme süresinde iptal edip hiçbir şey ödemeyebilirsin.</p><p>Abonelikler, dönem bitiminden en az 24 saat önce iptal etmedikçe her dönemin sonunda otomatik yenilenir. Yenileme ücreti dönem bitmeden önceki 24 saat içinde hesabından tahsil edilir.</p><p>App Store ya da Google Play hesap ayarlarından istediğin zaman iptal edebilirsin. İptal, bir sonraki yenilemeyi durdurur; zaten ödediğin dönemi bitirmez ve o dönem bitene kadar her şey sende kalır. Abonelik ekranındaki Yönet düğmesi seni doğrudan oraya götürür.</p>"
+      "html": "<p>ADHDFlow aylık ve yıllık abonelik sunar. Abonelik ekranında gösterilen fiyat, kendi para biriminde ödeyeceğin fiyattır ve mağazanın tahsil ettiği fiyattır. Yıllık planda ücretsiz deneme sunuluyorsa mağazanın satın alma ekranı onaylamadan önce süresini belirtir; deneme süresinde iptal edip hiçbir şey ödemeyebilirsin.</p><p>Abonelikler, dönem bitiminden en az 24 saat önce iptal etmedikçe her dönemin sonunda otomatik yenilenir. Yenileme ücreti dönem bitmeden önceki 24 saat içinde hesabından tahsil edilir.</p><p>Uygulamayı aldığın mağazadaki hesap ayarlarından istediğin zaman iptal edebilirsin. İptal, bir sonraki yenilemeyi durdurur; zaten ödediğin dönemi bitirmez ve o dönem bitene kadar her şey sende kalır. Abonelik ekranındaki Yönet düğmesi seni doğrudan oraya götürür.</p>"
      },
      {
       "h": "Aboneliğin değiştirdikleri",
@@ -115,7 +115,7 @@
      },
      {
       "h": "İadeler",
-      "html": "<p>İadeler bizim değil, Apple ve Google'ın kendi politikaları uyarınca yürütülür. Doğrudan iade yapamayız; ama bir iadenin önünde de durmayız.</p>"
+      "html": "<p>İadeler bizim değil, uygulamayı aldığın mağazanın kendi politikaları uyarınca yürütülür. Doğrudan iade yapamayız; ama bir iadenin önünde de durmayız.</p>"
      },
      {
       "h": "Bu uygulama ne değildir",
