@@ -154,6 +154,17 @@ class Release(unittest.TestCase):
   self.assertNotRegex(self.policy('tr/yasal','carnivorouslog'),surplus);self.assertNotRegex(self.policy('legal','carnivorouslog'),surplus)
   self.assertNotIn('no camera, photo library',self.policy('legal','carnivorouslog'))
   self.assertNotRegex(self.policy('legal','carnivorouslog'),r'(removes any email address|this filtering does not apply)')
+ def test_live_reading_of_dbf1443_sentences_stay_gone(self):
+  # 2026-12-23: each pattern was on the live page and is contradicted by the code of the live build; EN and TR.
+  gone={'catpulse':r"(?i)(until explicit consent|its own consent screen|Personalized ads. switch|only ad request option|stay non-personalised|açık onay verene|bu işleyiş farklıdır|kişiselleştirilmemiş kalır|ile makale sayfalarında)",
+        'dogpulse':r'(?i)(only when you purchase|If you tap a buy button|in-app notification|Diagnostics opt-out|Every Hezarfen app uses|yalnızca premium yükseltme satın|satın alma düğmesine dokunursanız|uygulama içi bir bildirim|Tanılama dışı|Her Hezarfen uygulaması, )'}
+  for d in ['legal','tr/yasal']:
+   for slug,p in gone.items():self.assertNotRegex(self.policy(d,slug),p,f'{d}/{slug}')
+  self.assertNotRegex(self.policy('tr/yasal','carnivorouslog'),r'(?i)fotoğraf')
+  # positive arm: the true neighbours of the removed sentences are still there
+  self.assertIn('it uses its own AdMob app and ad units, separate from the Google Play build.',self.policy('legal','catpulse'))
+  self.assertIn('Zaman çizelgesi ve Rehber ekranlarında Google AdMob banner',self.policy('tr/yasal','catpulse'))
+  self.assertIn('DogPulse uses an embedded SQLite database',self.policy('legal','dogpulse'));self.assertIn('RevenueCat handles the receipt validation.',self.policy('legal','dogpulse'))
  def test_no_policy_claims_that_every_ad_request_is_non_personalised(self):
   # 2026-11-09 class sweep: the pages must not promise non personalised ads for every request; the Play build follows Google's consent form.
   legal=self.legal_pages();self.assertEqual(len(legal),60)
