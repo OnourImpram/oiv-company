@@ -21,7 +21,7 @@
      },
      {
       "h": "Reminders",
-      "html": "<p>Reminders are scheduled on your device and never pass through a server. They are off until you turn them on, respect the quiet hours you set, and can be switched off in the app or in your system settings at any time.</p>"
+      "html": "<p>Reminders are scheduled on your device and never pass through a server. They are off until you turn them on, respect the quiet hours you set, and can be switched off in the app or in your system settings at any time. A box you start yourself still tells you when its time is up.</p>"
      },
      {
       "h": "What we do not do",
@@ -85,7 +85,7 @@
      },
      {
       "h": "Hatırlatmalar",
-      "html": "<p>Hatırlatmalar cihazında zamanlanır ve asla bir sunucudan geçmez. Sen açana kadar kapalıdır, belirlediğin sessiz saatlere uyar ve uygulamadan ya da sistem ayarlarından her an kapatılabilir.</p>"
+      "html": "<p>Hatırlatmalar cihazında zamanlanır ve asla bir sunucudan geçmez. Sen açana kadar kapalıdır, belirlediğin sessiz saatlere uyar ve uygulamadan ya da sistem ayarlarından her an kapatılabilir. Kendi başlattığın kutu, süresi dolunca yine haber verir.</p>"
      },
      {
       "h": "Yapmadıklarımız",
