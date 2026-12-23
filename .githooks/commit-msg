@@ -1,0 +1,5 @@
+#!/bin/sh
+# Only matters when core.hooksPath points here: keep running the clone's own commit-msg hook.
+own="$(git rev-parse --git-common-dir)/hooks/commit-msg"
+if [ -f "$own" ]; then exec sh "$own" "$@"; fi
+exit 0

@@ -13,8 +13,11 @@ class HTML(HTMLParser):
   super().__init__();self.path=path;self.tags=[];self.feed(path.read_text(encoding='utf-8'))
  def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
  def select(self,tag,**attrs):return [a for t,a in self.tags if t==tag and all(a.get(k)==v for k,v in attrs.items())]
+# Google Search Console ownership file (2026-11-16): not a page. Left out only when it is exactly its one-line token at the site root.
+def is_verification(p):
+ return p.parent==ROOT and re.fullmatch(r'google[0-9a-f]+\.html',p.name) is not None and p.read_text(encoding='utf-8').strip()=='google-site-verification: '+p.name
 class Release(unittest.TestCase):
- def setUp(self):self.pages=[HTML(p) for p in ROOT.rglob('*.html')]
+ def setUp(self):self.pages=[HTML(p) for p in ROOT.rglob('*.html') if not is_verification(p)]
  # 27 site pages + 23 EN and 23 TR Google Play app pages + 28 EN and 28 TR app policies (2 pairs from tools/yasal-sayfa-paylasilan.py, 3 pairs from tools/yasal-sayfa-tasi.py, 11 pairs from tools/yasal-sayfa-uret.py,
  # 12 pairs from src/app-privacy.json; 2026-10-20 added AquaLog, Block Zen, CarnivorousLog, Clocktopus, Stroop Sprint; 2026-11-01 added KIYI: Night Drive, so 29 pairs become 30 and the total 133).
  def test_all_pages_present(self):self.assertEqual(len(self.pages),133)
@@ -161,7 +164,9 @@ class Release(unittest.TestCase):
   for d,sentences in want.items():
    for slug in ['aqualog','blockzen','catpulse','stroopsprint','tinybroadcast']:
     t=self.policy(d,slug)
-    for s in sentences:self.assertIn(s,t,f'{d}/{slug}')
+    # CatPulse EN is written by hand (src/elle-sayfalar/catpulse.en.html, 2026-11-23 text) and words the same two points its own way.
+    hand=["The app requests ads only when Google's consent status allows it.",'If you do not agree to personalised ads, Google can still show non-personalised ads']
+    for s in (hand if (d,slug)==('legal','catpulse') else sentences):self.assertIn(s,t,f'{d}/{slug}')
  def test_samsung_iap_sentence_beside_the_google_play_sentence(self):
   want={'legal':('Google Play processes the purchase itself under your Google account.','If you installed the app from Samsung Galaxy Store, Samsung In-App Purchase processes the purchase under your Samsung account; we receive the purchase status, not your payment details.'),
         'tr/yasal':('Satın alma işleminin kendisini Google Play, Google hesabınız kapsamında işler.',"Uygulamayı Samsung Galaxy Store'dan yüklediyseniz satın alma işlemini Samsung In-App Purchase, Samsung hesabınız kapsamında işler; biz satın alma durumunu alırız, ödeme bilgilerinizi almayız.")}

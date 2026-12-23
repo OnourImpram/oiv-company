@@ -1,0 +1,14 @@
+#!/bin/sh
+# Refuses a push whose docs/ is not what its own source builds (tools/docs-kaynak-kontrol.py; GitHub Pages serves docs/ as is).
+# Turn on for one push, without touching the clone's other hooks:
+#   git -c core.hooksPath=<path of a checkout that has this file>/.githooks push origin <sha>:main
+# Turn on for this clone (.githooks/commit-msg keeps the clone's own .git/hooks/commit-msg running; a checkout without .githooks has no hooks then):
+#   git config core.hooksPath .githooks
+# The tool next to this hook reads generators, sources and docs/ from the pushed commit; anything it cannot build is refused.
+tool="$(dirname "$0")/../tools/docs-kaynak-kontrol.py"
+rc=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac   # all zeros: a branch deletion
+  PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 python "$tool" --commit "$local_sha" || rc=1
+done
+exit $rc
