@@ -108,12 +108,17 @@ FIXES = {"dogpulse": {
     "en": [('which buttons you tapped, in the last sixty seconds).', 'which buttons you tapped).', 1), ('### Sent to Sentry (only on crash)', '### Sent to Sentry', 1), ('We intentionally do **not** send your name, email, location, or anything you typed into the app. The breadcrumbs are scrubbed by a `beforeSend` filter that removes any free-text payloads.', 'The app does **not** add your name, email or location to a report.', 1), ('BlockZen and StroopSprint do not send crash reports to Sentry; their crash and performance data come from Android vitals in Google Play Console.', 'BlockZen and StroopSprint do not send crash reports to Sentry.', 2), ('Last updated 2026-10-26.', 'Last updated 2026-12-23.', 1),
         # 2026-12-23: DogPulse contacts RevenueCat at start and on every return to the foreground (e920f11 EntitlementContext.tsx:65,75), has no
         # "Diagnostics opt-out" setting and no in-app notice when the policy changes; "every Hezarfen app" uses SQLite is untrue for DoomScroll.
+        # 2026-12-23: the app is also sold outside Google Play and the App Store, so receipt and refund name the store the reader used.
+        ('* Your Google Play or App Store transaction receipt (', '* Your transaction receipt from the store you got the app from (', 1),
+        ('the transaction id from your Google Play or App Store account so', 'the transaction id from your account in the store you got the app from so', 1),
         ('Every Hezarfen app uses an embedded SQLite database via', 'DogPulse uses an embedded SQLite database via', 1),
         ('### Sent to RevenueCat (only when you purchase a premium upgrade)', '### Sent to RevenueCat', 1),
         ('If you tap a buy button to upgrade to premium, RevenueCat handles', 'RevenueCat handles', 1),
         (' You can stop sending crash reports by enabling "Diagnostics opt-out" in Settings, where available.', '', 1),
         (' Material changes (any change that broadens what data we collect or who receives it) trigger an in-app notification on first launch after the change.', '', 1)],
     "tr": [('Çökmeye giden anonim kırıntılar (son altmış saniyede hangi ekranları', 'Çökmeye giden anonim kırıntılar (hangi ekranları', 1), ("veri bölgesindeki Sentry'e raporlar", "veri bölgesindeki Sentry'ye raporlar", 1), ("### Sentry'e gönderilir (yalnızca çökme durumunda)", "### Sentry'ye gönderilir", 1), ('Adınızı, e-postanızı, konumunuzu veya uygulamaya yazdığınız hiçbir şeyi bilinçli olarak **göndermeyiz**. Kırıntılar, serbest metin yüklerini kaldıran bir `beforeSend` filtresi tarafından temizlenir.', 'Uygulama rapora adınızı, e-postanızı veya konumunuzu **eklemez**.', 1), ("BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez; bu uygulamaların çökme ve performans verileri Google Play Console'daki Android vitals üzerinden gelir.", "BlockZen ve StroopSprint, Sentry'ye çökme raporu göndermez.", 2), ('Son güncelleme 2026-10-26.', 'Son güncelleme 2026-12-23.', 1),
+        ('* Google Play veya App Store işlem makbuzunuz (', '* Uygulamayı aldığınız mağazadaki işlem makbuzunuz (', 1),
+        ('Google Play veya App Store hesabınızdan işlem kimliğini', 'uygulamayı aldığınız mağazadaki hesabınızdan işlem kimliğini', 1),
         ('Her Hezarfen uygulaması, `expo-sqlite`', 'DogPulse, `expo-sqlite`', 1),
         ("### RevenueCat'e gönderilir (yalnızca premium yükseltme satın aldığınızda)", "### RevenueCat'e gönderilir", 1),
         ('Premium yükseltme için bir satın alma düğmesine dokunursanız RevenueCat fatura', 'RevenueCat fatura', 1),
