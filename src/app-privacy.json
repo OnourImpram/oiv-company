@@ -76,7 +76,7 @@
    "privacyOptionsEntry": true,
    "effective": {"en": "23 December 2026", "tr": "23 Aralık 2026"},
    "en": {
-    "summary": "Tiny Broadcast is a short session strategy game about running a small town radio station. You can play without an account. Your season is stored on your device. The free version can show one ad from Google AdMob, only after you choose to accept a sponsor break; the ad-free purchase removes it. We do not sell data.",
+    "summary": "Tiny Broadcast is a short session strategy game about running a small town radio station. You can play without an account. Your season is stored on your device. Tiny Broadcast can show ads from Google AdMob; the ad-free purchase removes them. We do not sell data.",
     "device": ["Your current season, completed days and results", "Onboarding state and interface preferences", "Local records of in game sponsor choices"],
     "processors": ["RevenueCat processes an anonymous app user identifier, purchase state and purchase events when an in app purchase is offered, bought or restored through your app store.", "Your app store processes purchases under your store account."],
     "never": ["Program choices are game state. They are not used to infer sensitive traits or to build an advertising profile.", "The game does not ask for contacts, location, microphone, camera or broad storage access.", "In game analytics accepts only a bounded sponsor outcome value and is not sent to a remote analytics service in the current version.", "No data sale."],
@@ -87,7 +87,7 @@
     "controls": "You can export and erase local game data in the app. Uninstalling the app also removes its local data. Purchase records stay with your app store and RevenueCat; to ask about those records, email us."
    },
    "tr": {
-    "summary": "Tiny Broadcast, küçük bir kasaba radyosunu yönettiğiniz kısa oturumlu bir strateji oyunudur. Hesap açmadan oynayabilirsiniz. Sezonunuz cihazınızda saklanır. Ücretsiz sürüm, yalnızca bir sponsor arasını kabul etmeyi seçtiğinizde Google AdMob'dan tek bir reklam gösterebilir; reklamsız satın alma bunu kaldırır. Veri satmayız.",
+    "summary": "Tiny Broadcast, küçük bir kasaba radyosunu yönettiğiniz kısa oturumlu bir strateji oyunudur. Hesap açmadan oynayabilirsiniz. Sezonunuz cihazınızda saklanır. Tiny Broadcast, Google AdMob reklamları gösterebilir; reklamsız satın alma bunları kaldırır. Veri satmayız.",
     "device": ["Mevcut sezonunuz, tamamlanan günler ve sonuçlar", "Tanıtım adımlarının durumu ve arayüz tercihleri", "Oyun içi sponsor seçimlerinin yerel kayıtları"],
     "processors": ["RevenueCat, bir uygulama içi satın alma sunulduğunda, uygulama mağazanız üzerinden yapıldığında veya geri yüklendiğinde anonim bir uygulama kullanıcı kimliğini, satın alma durumunu ve satın alma olaylarını işler.", "Satın alma işlemlerini uygulama mağazanız, mağaza hesabınız kapsamında işler."],
     "never": ["Program seçimleri oyun durumudur. Hassas özellik çıkarımı ya da reklam profili oluşturmak için kullanılmaz.", "Oyun rehber, konum, mikrofon, kamera veya geniş depolama erişimi istemez.", "Oyun içi analitik yalnızca sınırlı bir sponsor sonucu değeri kabul eder ve mevcut sürümde uzak bir analitik hizmetine gönderilmez.", "Veri satışı yok."],
